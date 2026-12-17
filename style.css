@@ -6,6 +6,7 @@
   --line: #EDE3D3;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); transition: background .6s; }
 .app { max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 32px; }
