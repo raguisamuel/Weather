@@ -1,0 +1,38 @@
+name: Update weather data
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # every 30 minutes
+  workflow_dispatch:          # "Run workflow" button for an update now
+  push:
+    paths:
+      - cities.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-weather
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch from Google Weather and AccuWeather
+        env:
+          GOOGLE_WEATHER_KEY: ${{ secrets.GOOGLE_WEATHER_KEY }}
+          ACCUWEATHER_KEY: ${{ secrets.ACCUWEATHER_KEY }}
+        run: node scripts/fetch-weather.mjs
+      - name: Save the new data
+        run: |
+          git config user.name "weather-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data && git add data
+          git diff --cached --quiet || git commit -m "Update weather data"
+          git pull --rebase
+          git push
