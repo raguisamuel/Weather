@@ -71,6 +71,9 @@ dialog::backdrop { background: rgba(20,16,12,.45); }
 .cities { list-style: none; margin: 0; padding: 4px 16px; background: #fff; border-radius: 18px; }
 .cities button { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid var(--line); background: none; font: 600 15px Inter, sans-serif; color: var(--text); cursor: pointer; text-align: left; }
 .cities li:last-child button { border-bottom: 0; }
+.cities button span { display: flex; flex-direction: column; gap: 2px; }
+.cities small { font: 400 12px Inter, sans-serif; color: var(--muted); }
+.list-title { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
 .hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #1F5FAD; outline-offset: 2px; }
 
