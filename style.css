@@ -1,0 +1,86 @@
+:root {
+  --hero: #0E6E73;
+  --bg: #F6F0E6;
+  --text: #2A2118;
+  --muted: #6B5D4E;
+  --line: #EDE3D3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); transition: background .6s; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 32px; }
+h2 { margin: 0; font-size: 17px; font-weight: 600; }
+a { color: inherit; }
+
+/* Sky header: takes the weather color */
+.sky { position: relative; overflow: hidden; background: var(--hero); color: #fff; padding: calc(20px + env(safe-area-inset-top)) 20px 26px; border-radius: 0 0 32px 32px; transition: background .6s; display: flex; flex-direction: column; gap: 12px; }
+.art { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
+.art svg { width: 100%; height: 100%; }
+.top { position: relative; display: flex; justify-content: space-between; align-items: center; }
+.pill { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.refresh { width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.updated { position: relative; margin: 0; font-size: 13px; color: rgba(255,255,255,.88); }
+.now { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.now-label { font-size: 14px; color: rgba(255,255,255,.88); }
+.now-row { display: flex; align-items: center; gap: 14px; }
+.now-temp { font: 500 72px/1 'Space Grotesk', sans-serif; }
+.now-text { flex: 1; font-size: 20px; font-weight: 600; }
+.now-icon { background: #fff; border-radius: 20px; padding: 6px; display: flex; }
+.now-icon svg { width: 64px; height: 64px; }
+.sources { font-size: 13px; color: rgba(255,255,255,.88); }
+.advice { margin-top: 4px; background: #fff; color: var(--text); border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 600; line-height: 1.35; }
+
+.body { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 18px; }
+.notice { background: #fff; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.45; border: 1px solid var(--line); }
+section { display: flex; flex-direction: column; gap: 10px; }
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.part { background: #fff; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.part .name { font-size: 14px; font-weight: 600; }
+.part .hours, .part .label { font-size: 12px; color: var(--muted); }
+.part .label { font-size: 13px; }
+.part .row { display: flex; align-items: center; justify-content: space-between; }
+.part .t { font: 500 30px 'Space Grotesk', sans-serif; }
+.part svg { width: 44px; height: 44px; }
+.chip { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.dry { background: #E6F4EC; color: #1D6A42; }
+.chip.maybe { background: #DCE8F6; color: #164784; }
+.chip.likely { background: #1F5FAD; color: #fff; }
+.card { background: #fff; border-radius: 20px; padding: 16px; gap: 0; }
+.card h2 { margin-bottom: 6px; }
+.day { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.day svg { width: 32px; height: 32px; flex: none; }
+.day .d { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.day .d b { font-size: 15px; }
+.day .d span { font-size: 12px; color: var(--muted); }
+.day .r { font-size: 15px; white-space: nowrap; }
+.day .r span { color: var(--muted); }
+.day .c { width: 92px; text-align: right; }
+.foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.credit { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+dialog { border: 0; padding: 0; border-radius: 24px; width: min(440px, calc(100vw - 24px)); background: var(--bg); color: var(--text); }
+dialog::backdrop { background: rgba(20,16,12,.45); }
+.dlg { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; }
+.dlg-head h2 { font: 600 22px 'Space Grotesk', sans-serif; }
+.close { width: 44px; height: 44px; border: 0; border-radius: 22px; background: #fff; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.search { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.search input { height: 48px; border-radius: 14px; border: 1px solid #D9CCB8; background: #fff; padding: 0 14px; font: 16px Inter, sans-serif; color: var(--text); }
+.locate { height: 48px; border-radius: 14px; border: 1px solid #D9CCB8; background: #fff; color: var(--hero); font: 600 15px Inter, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.cities { list-style: none; margin: 0; padding: 4px 16px; background: #fff; border-radius: 18px; }
+.cities button { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid var(--line); background: none; font: 600 15px Inter, sans-serif; color: var(--text); cursor: pointer; text-align: left; }
+.cities li:last-child button { border-bottom: 0; }
+.hint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #1F5FAD; outline-offset: 2px; }
+
+/* Gentle motion for the background drawings */
+@keyframes wxspin { to { transform: rotate(360deg); } }
+@keyframes wxdrift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@keyframes wxfall { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+.wx-spin { animation: wxspin 60s linear infinite; transform-origin: 318px 70px; transform-box: view-box; }
+.wx-drift { animation: wxdrift 7s ease-in-out infinite alternate; }
+.wx-fall { animation: wxfall .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wx-spin, .wx-drift, .wx-fall { animation: none; }
+  body, .sky { transition: none; }
+}
